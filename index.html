@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>টেম্পু স্ট্যান্ড ভাংগাদেশ এর চাঁদার হিসাব</title>
+    <!-- Font Awesome CDN Link -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86w+fsb2TkcmfRyVX3pBnMFcV7oQPJkl9QevSCWr3W6A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Noto Sans Bengali', sans-serif;
+            background-color: #f0f2f5;
+            color: #1c1e21;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px 40px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            border-top: 5px solid #0d6efd;
+        }
+
+        /* Header */
+        .header h1 {
+            color: #0d6efd;
+            font-size: 28px;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 16px;
+            color: #606770;
+            margin-bottom: 30px;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 8px;
+            color: #333;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #dddfe2;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: 'Noto Sans Bengali', sans-serif;
+            transition: border-color 0.3s, box-shadow 0.3s;
+            box-sizing: border-box;
+        }
+
+        .form-group select:focus,
+        .form-group input:focus {
+            outline: none;
+            border-color: #0d6efd;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+        }
+
+        /* Button Styles */
+        .btn {
+            background: linear-gradient(45deg, #0d6efd, #0052cc);
+            color: #ffffff;
+            padding: 14px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(13, 110, 253, 0.3);
+        }
+
+        /* Result Section */
+        #result {
+            margin-top: 30px;
+            padding: 25px;
+            border-radius: 8px;
+            background: #e7f1ff;
+            border-left: 5px solid #0d6efd;
+            text-align: left;
+            animation: fadeIn 0.5s ease-in-out;
+            display: none; /* Initially hidden */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #result h3 {
+            margin-top: 0;
+            color: #0052cc;
+            font-size: 22px;
+        }
+
+        #result p {
+            font-size: 18px;
+            line-height: 1.6;
+        }
+        
+        #monthly-fee {
+            font-weight: 700;
+            color: #d9534f;
+            font-size: 24px;
+        }
+        
+        #funny-message {
+            margin-top: 15px;
+            font-style: italic;
+            color: #198754;
+            font-weight: 500;
+        }
+
+        /* Footer and Developer Info */
+        .footer {
+            margin-top: 40px;
+            font-size: 14px;
+            color: #606770;
+        }
+        
+        .developer-info {
+            padding: 25px;
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border: 1px solid #dee2e6;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        
+        .developer-info h3 {
+            font-size: 18px;
+            color: #343a40;
+            margin-top: 0;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .contact-links-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+        }
+        
+        .contact-link:hover {
+            transform: translateY(-3px) scale(1.1);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .contact-link i {
+            font-size: 22px;
+        }
+
+        .telegram-bg { background-color: #26A5E4; }
+        .whatsapp-bg { background-color: #25D366; }
+        .facebook-bg { background-color: #1877F2; }
+        .tiktok-bg { background-color: #010101; }
+        .phone-bg { background-color: #34C759; }
+
+        .phone-number {
+             margin-top: 20px;
+             font-size: 16px;
+             font-weight: 500;
+             color: #343a40;
+        }
+
+        .phone-number b {
+            color: #000;
+        }
+        
+        .footer .disclaimer {
+            font-size: 12px;
+            color: #888;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>টেম্পু স্ট্যান্ড ভাংগাদেশ এর চাঁদার হিসাব</h1>
+            <p>আপনার মাসিক চাঁদা কত হতে পারে তা দেখতে নিচের ফর্মটি পূরণ করুন!</p>
+        </div>
+
+        <form id="subscription-form">
+            <div class="form-group">
+                <label for="profession">আপনার পেশা নির্বাচন করুন</label>
+                <select id="profession" name="profession">
+                    <option value="সরকারি চাকরি">সরকারি চাকরিজীবী</option>
+                    <option value="বেসরকারি চাকরি">বেসরকারি চাকরিজীবী</option>
+                    <option value="ডাক্তার">ডাক্তার</option>
+                    <option value="ইঞ্জিনিয়ার">ইঞ্জিনিয়ার</option>
+                    <option value="শিক্ষক">শিক্ষক</option>
+                    <option value="মাদ্রাসা শিক্ষক">মাদ্রাসা শিক্ষক</option>
+                    <option value="ইমাম">ইমাম</option>
+                    <option value="মুয়াজ্জিন">মুয়াজ্জিন</option>
+                    <option value="ব্যবসায়ী">ব্যবসায়ী</option>
+                    <option value="ফ্রিল্যান্সার">ফ্রিল্যান্সার</option>
+                    <option value="আইনজীবী">আইনজীবী</option>
+                    <option value="কৃষক">কৃষক</option>
+                    <option value="ছাত্র">ছাত্র</option>
+                    <option value="অন্যান্য">অন্যান্য</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="income">আপনার মাসিক আয় (টাকায়)</label>
+                <input type="number" id="income" name="income" placeholder="আপনার মাসিক আয় লিখুন" required>
+            </div>
+            <button type="button" class="btn" onclick="calculateSubscription()">হিসাব করুন</button>
+        </form>
+
+        <div id="result">
+            <h3>আপনার মাসিক চাঁদার ফাইনাল হিসাব</h3>
+            <p>আপনার মাসিক চাঁদা নির্ধারণ করা হয়েছে: <span id="monthly-fee"></span></p>
+            <p id="funny-message"></p>
+        </div>
+        
+        <div class="footer">
+            <div class="developer-info">
+                <h3>যেকোনো ধরনের অ্যাপ অথবা ওয়েবসাইট বানাতে যোগাযোগ করুন</h3>
+                <div class="contact-links-container">
+                    <a href="https://t.me/siam_islam_69" target="_blank" class="contact-link telegram-bg" title="Telegram">
+                        <i class="fab fa-telegram"></i>
+                    </a>
+                    <a href="https://wa.me/8801329063557" target="_blank" class="contact-link whatsapp-bg" title="WhatsApp">
+                        <i class="fab fa-whatsapp"></i>
+                    </a>
+                    <a href="https://www.facebook.com/profile.php?id=61582034830085" target="_blank" class="contact-link facebook-bg" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="https://tiktok.com/@siami_slam69" target="_blank" class="contact-link tiktok-bg" title="TikTok">
+                         <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="tel:01329063557" class="contact-link phone-bg" title="Mobile">
+                        <i class="fas fa-phone"></i>
+                    </a>
+                </div>
+                 <p class="phone-number"><b>মোবাইলঃ</b> 01329063557</p>
+            </div>
+            <p class="disclaimer"><b>সতর্কবার্তা:</b> এই ওয়েবসাইটটি শুধুমাত্র মজা করার জন্য বানানো হয়েছে। কোনো ব্যক্তি, দেশ বা কোনো রাজনৈতিক দলকে অপমান করার জন্য নয়।</p>
+        </div>
+    </div>
+
+    <script>
+        function calculateSubscription() {
+            const incomeInput = document.getElementById('income');
+            const resultDiv = document.getElementById('result');
+            const monthlyFeeSpan = document.getElementById('monthly-fee');
+            const funnyMessageParagraph = document.getElementById('funny-message');
+
+            const income = parseFloat(incomeInput.value);
+
+            if (isNaN(income) || income <= 0) {
+                alert("দয়া করে সঠিক মাসিক আয় লিখুন।");
+                return;
+            }
+
+            let fee = 0;
+            let message = "";
+
+            // Fun calculation logic
+            fee = income * 0.85; // 85% subscription fee for fun
+
+            // Funny messages based on income
+            if (income <= 5000) {
+                message = "ভাই, আপনার আয়ের যা অবস্থা, চাঁদা না দিলেও চলবে। তাও যা পারেন দিয়েন!";
+            } else if (income <= 10000) {
+                message = "আপনার আয়ের অবস্থা বিবেচনা করে চাঁদা কিছুটা কমানো হলো। বাকিটা দিয়ে সিঙ্গারা খাবেন। 🤣";
+            } else if (income <= 25000) {
+                message = "আপনি তো ভাই বড়লোক! তাড়াতাড়ি চাঁদা পরিশোধ করে আমাদের টেম্পু স্ট্যান্ডের সম্মান রক্ষা করুন।";
+            } else if (income <= 50000) {
+                message = "বাহ! বেশ ভালো আয় করেন। আপনার জন্য বিশেষ ছাড়ের ব্যবস্থা করা হবে... পরের জন্মে! 😜";
+            } else if (income <= 100000) {
+                message = "আপনি আমাদের VIP সদস্য। আপনার টাকায় আমাদের টেম্পু স্ট্যান্ডে AC লাগানো হবে।";
+            } else {
+                message = "আপনি তো শুধু টেম্পু স্ট্যান্ড না, দেশ কিনে ফেলার ক্ষমতা রাখেন! আপনার পুরো মাসের বেতনই চাঁদা হিসেবে দিয়ে দিন। 😎";
+            }
+
+            monthlyFeeSpan.textContent = `৳${fee.toFixed(2)}`;
+            funnyMessageParagraph.textContent = message;
+            
+            resultDiv.style.display = 'block';
+        }
+    </script>
+
+</body>
+</html>
